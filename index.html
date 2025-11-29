@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Hosting Workshop | AWS S3 & EC2 Demo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#ec4899',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-lg z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-cloud text-primary text-3xl"></i>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        CloudHost Workshop
+                    </span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-primary transition-colors">Home</a>
+                    <a href="#features" class="nav-link text-gray-700 hover:text-primary transition-colors">Features</a>
+                    <a href="#deployment" class="nav-link text-gray-700 hover:text-primary transition-colors">Deployment</a>
+                    <a href="#demo" class="nav-link text-gray-700 hover:text-primary transition-colors">Demo</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-primary transition-colors">Home</a>
+                <a href="#features" class="block py-2 text-gray-700 hover:text-primary transition-colors">Features</a>
+                <a href="#deployment" class="block py-2 text-gray-700 hover:text-primary transition-colors">Deployment</a>
+                <a href="#demo" class="block py-2 text-gray-700 hover:text-primary transition-colors">Demo</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="animated-bg"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center" data-aos="fade-up">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                        Master Cloud Hosting
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Learn to deploy your websites on AWS S3 & EC2 with this comprehensive workshop demo
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="btn-primary px-8 py-4 rounded-full text-white font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">
+                        <i class="fas fa-rocket mr-2"></i>Get Started
+                    </button>
+                    <button class="btn-secondary px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">
+                        <i class="fas fa-play mr-2"></i>Watch Demo
+                    </button>
+                </div>
+                <div class="mt-12 flex justify-center gap-8 text-gray-600" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        <span>S3 Static Hosting</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        <span>EC2 Deployment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-3xl text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="0">
+                    <div class="text-4xl font-bold text-primary mb-2 counter" data-target="99.9">0</div>
+                    <p class="text-gray-600">% Uptime</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl font-bold text-secondary mb-2 counter" data-target="1000">0</div>
+                    <p class="text-gray-600">+ Deployments</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl font-bold text-accent mb-2 counter" data-target="50">0</div>
+                    <p class="text-gray-600">ms Response Time</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl font-bold text-primary mb-2 counter" data-target="24">0</div>
+                    <p class="text-gray-600">/7 Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    Workshop Features
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Everything you need to master cloud hosting on AWS
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-server text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">S3 Static Hosting</h3>
+                    <p class="text-gray-600 mb-4">
+                        Deploy lightning-fast static websites with Amazon S3. Perfect for HTML, CSS, and JavaScript sites.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Cost-effective</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Highly scalable</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Easy setup</li>
+                    </ul>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-secondary to-accent rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cloud text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">EC2 Deployment</h3>
+                    <p class="text-gray-600 mb-4">
+                        Full control with EC2 instances. Deploy dynamic applications with complete server access.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Full control</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Custom configs</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Any framework</li>
+                    </ul>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-accent to-primary rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-rocket text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Step-by-Step Guide</h3>
+                    <p class="text-gray-600 mb-4">
+                        Comprehensive documentation with detailed instructions for both deployment methods.
+                    </p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Clear steps</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Best practices</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Troubleshooting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deployment Comparison Section -->
+    <section id="deployment" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    S3 vs EC2 Comparison
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Choose the right deployment method for your needs
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- S3 Card -->
+                <div class="comparison-card bg-gradient-to-br from-primary to-secondary p-8 rounded-2xl shadow-2xl text-white" data-aos="fade-right">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-database text-4xl mr-4"></i>
+                        <h3 class="text-3xl font-bold">Amazon S3</h3>
+                    </div>
+                    <p class="mb-6 opacity-90">Perfect for static websites</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-plus-circle mr-3 mt-1"></i>
+                            <span>Extremely cost-effective</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-plus-circle mr-3 mt-1"></i>
+                            <span>Auto-scaling built-in</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-plus-circle mr-3 mt-1"></i>
+                            <span>No server management</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-plus-circle mr-3 mt-1"></i>
+                            <span>CloudFront integration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-minus-circle mr-3 mt-1"></i>
+                            <span>Static content only</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- EC2 Card -->
+                <div class="comparison-card bg-gradient-to-br from-secondary to-accent p-8 rounded-2xl shadow-2xl text-white" data-aos="fade-left">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-server text-4xl mr-4"></i>
+                        <h3 class="text-3xl font-bold">Amazon EC2</h3>
+                    </div>
+                    <p class="mb-6 opacity-90">Full control and flexibility</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-plus-circle mr-3 mt-1"></i>
+                            <span>Complete server control</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-plus-circle mr-3 mt-1"></i>
+                            <span>Run any application</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-plus-circle mr-3 mt-1"></i>
+                            <span>Custom configurations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-plus-circle mr-3 mt-1"></i>
+                            <span>Dynamic content support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-minus-circle mr-3 mt-1"></i>
+                            <span>Requires server management</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section id="demo" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    Interactive Demo
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Try out the deployment calculator
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up">
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">Monthly Visitors</label>
+                    <input type="range" id="visitors-slider" min="1000" max="1000000" value="50000" 
+                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="text-center text-2xl font-bold text-primary mt-2" id="visitors-count">50,000</div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-semibold mb-2">Average Page Size (MB)</label>
+                    <input type="range" id="size-slider" min="0.5" max="10" step="0.5" value="2" 
+                           class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="text-center text-2xl font-bold text-secondary mt-2" id="size-count">2.0 MB</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-gradient-to-br from-primary to-secondary p-6 rounded-xl text-white">
+                        <h4 class="text-xl font-bold mb-2">S3 Estimated Cost</h4>
+                        <div class="text-3xl font-bold" id="s3-cost">$5.00</div>
+                        <p class="text-sm opacity-90 mt-2">per month</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-secondary to-accent p-6 rounded-xl text-white">
+                        <h4 class="text-xl font-bold mb-2">EC2 Estimated Cost</h4>
+                        <div class="text-3xl font-bold" id="ec2-cost">$15.00</div>
+                        <p class="text-sm opacity-90 mt-2">per month (t2.micro)</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                    <p class="text-sm text-gray-600">
+                        <i class="fas fa-info-circle text-primary mr-2"></i>
+                        <strong>Note:</strong> These are rough estimates. Actual costs may vary based on region, data transfer, and other factors.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        Get in Touch
+                    </h2>
+                    <p class="text-xl text-gray-600">
+                        Have questions? We'd love to hear from you
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg" data-aos="fade-up">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Message</label>
+                            <textarea rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary px-8 py-4 rounded-lg text-white font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                    <div class="text-center p-6" data-aos="fade-up" data-aos-delay="0">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-envelope text-primary text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Email</h4>
+                        <p class="text-gray-600">workshop@cloudhost.demo</p>
+                    </div>
+                    <div class="text-center p-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-phone text-secondary text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Phone</h4>
+                        <p class="text-gray-600">+1 (555) 123-4567</p>
+                    </div>
+                    <div class="text-center p-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt text-accent text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Location</h4>
+                        <p class="text-gray-600">Cloud District, AWS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-cloud text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">CloudHost Workshop</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Master cloud hosting with AWS S3 and EC2 deployment strategies.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-primary transition-colors">Features</a></li>
+                        <li><a href="#deployment" class="text-gray-400 hover:text-primary transition-colors">Deployment</a></li>
+                        <li><a href="#demo" class="text-gray-400 hover:text-primary transition-colors">Demo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Documentation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">GitHub</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">AWS Console</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 CloudHost Workshop. Built for educational purposes. Demo site for AWS S3 & EC2 hosting.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top" class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-r from-primary to-secondary text-white rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:shadow-xl">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
